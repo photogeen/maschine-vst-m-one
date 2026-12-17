@@ -4,7 +4,11 @@ A CreativeCave port of [Fullban’s M-One for MPC](https://github.com/fullbann/m
 
 ![M-ONE on Maschine+](screens/preview-1.png)
 
-**Preview build · NativeOS 2.4 · Maschine 3.7.3 · Linux x86-64**
+**Preview 0.1.1 · NativeOS 2.4 · Maschine 3.7.3 · Linux x86-64**
+
+[Download the SD ZIP](https://github.com/photogeen/maschine-vst-m-one/releases/download/v0.1.1/M-ONE-0.1.1-MaschinePlus.zip) · [CreativeCave gallery](https://photogeen.github.io/creativecave-plugins/)
+
+Browse 100 programs and 100 combinations from your M1 ALL DATA dump, plus ten Fullban presets. The optional [Plus+1 board](#optional-plus1-board) adds another 200 sounds.
 
 **Your original M1 files are required for every sound.** Without a complete set, the instrument displays NO M1 ROMS and remains silent. Fullban’s ten Preview programs are parameter settings and rely on the same ROMs. No Korg data is included.
 
