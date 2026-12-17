@@ -451,7 +451,7 @@ void Engine::startVoice(int vi, int t, int osc, uint8_t note, uint8_t vel) {
         const int i = kitMap_[kit][nE];
         if (i == 0xFF) return;
         const uint8_t* ins = rom_.kits + kKitLen * kit + 7 * i;
-        if (ins[0] == 0 || ins[0] > rom_.nDrums) return;
+        if (ins[0] == 0 || ins[0] > (expansion_ ? rom_.nDrums : 44)) return;
         const DrumSound& d = rom_.drums[ins[0]];
         start = d.start; loopA = d.loop; end = d.end; loop = d.flags & 1;
         tune128 = d.tune128;
@@ -466,7 +466,7 @@ void Engine::startVoice(int vi, int t, int osc, uint8_t note, uint8_t vel) {
         cutTrim = 0;
         panCode = ins[2] & 0x0F;          // drum programs always use the instrument pan
     } else {
-        const Multisound& ms = rom_.ms[clampi(osc ? p[P_MS2] : p[P_MS1], 0, 99)];
+        const Multisound& ms = rom_.ms[clampi(osc ? p[P_MS2] : p[P_MS1], 0, expansion_ ? 145 : 99)];
         const Split* sp = nullptr;
         for (int i = 0; i < ms.count; ++i) {
             const Split& s = rom_.splits[ms.first + i];

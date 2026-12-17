@@ -4,11 +4,14 @@
 struct Library {
     unsigned char flags, prog[14300], combi[12400], kits[840];
 };
+#include "plus1.inc"
 struct Bank { char title[110]; int start, count; Library* data; bool combi; };
 struct Slot { int bank, index; char name[16]; };
 struct Catalogue {
     std::vector<Bank> banks;
     std::vector<Slot> slots;
+    Library expansion{};
+    bool plus=false;
     std::vector<Library> files;
     void add(const char* label,Library* data,bool combi,int count) {
         Bank b={};
@@ -64,6 +67,11 @@ struct Catalogue {
             add(title,&files.back(),false,n);
             if(l.flags&1){strcat(title," C");add(title,&files.back(),true,100);}
         }
+        plus=g_rom && plus1::load(base,*g_rom,expansion);
+        if(plus){
+            add("Plus+1 P",&expansion,false,100);
+            add("Plus+1 C",&expansion,true,100);
+        }
     }
     ~Catalogue(){free(g_bank);if(g_rom)m1load::release(g_rom);}
 };
@@ -86,6 +94,7 @@ struct Voice {
                 memcpy(m->libCombis,b.data->combi,sizeof m->libCombis);
                 memcpy(m->libKits,b.data->kits,sizeof m->libKits);
             }
+            m->eng.setExpansion(b.data==&catalog().expansion);
             m->eng.setKits(src_kits(m));
         }
         m->volDb=values[2];
@@ -126,6 +135,7 @@ struct Voice {
 };
 }
 extern "C" {
+int mo_plus(){return catalog().plus;}
 int mo_banks(){return catalog().banks.size();}
 int mo_count(){return catalog().slots.size();}
 int mo_start(int b){return b==mo_banks()?mo_count():catalog().banks[b].start;}

@@ -22,7 +22,17 @@ A CreativeCave port of [Fullban’s M-One for MPC](https://github.com/fullbann/m
 | IC32.bin and IC23.bin | Original M1 OS Rev 19, 65,536 bytes each. The loader recognizes the two halves by content. |
 | One .syx file | M1 ALL DATA dump with programs, combinations and drum kits. See [Korg Factory Preload Data](https://www.korg.com/us/support/download/software/1/139/3374/) and its license. |
 
-Keep ROMs and dumps private. The Plus+1 OS and alternative revisions are unsupported.
+Keep ROMs and dumps private.
+
+### Optional Plus+1 board
+
+Keep the original Rev 19 files in `Resources/ROMs`. Create a sibling folder named `Resources/Plus1` and copy your seven board dumps into it, using these exact filenames.
+
+- `U201.bin` through `U204.bin` (1 MiB each)
+- `plus+1_lsb.bin` and `plus+1_msb.bin` (64 KiB each)
+- `plus+1_prog_card.bin` (32 KiB)
+
+Restart Maschine+. M-ONE checks the complete set against the supported board revision. Missing or mismatched files leave the base instrument available. **Plus+1 P** and **Plus+1 C** follow the existing banks with 100 programs and 100 combinations. They use 46 extra multisounds and 45 extra drum samples. Existing 0.1.0 plug-in states retain their bank when adding the board. Check recorded BANK automation because the host normalizes its range. Keep the same board files installed when reopening Plus+1 projects.
 
 ## Play
 
@@ -53,7 +63,7 @@ Run `sh build.sh` with Python 3, Rust, the x86_64-unknown-linux-gnu target and Z
 
 On macOS run `sh test-mac.sh --all --silent` without ROMs, or `sh test-mac.sh --all` with a full set. The VST3 probe checks labels, parameter state, finite stereo samples and four sample rates. The engine runs at 31,250 Hz with Fullban’s 16-tap resampler adapted to the requested host rate.
 
-The preview passed three NI scans and offline rendering on Maschine+ with Rev 19 and synthetic test inputs. All 210 positions produced output with those inputs. The panel was tested by simulation. Playback of original PCM and real factory patches is still unverified.
+The NI scanner accepted the plug-in on Maschine+. Offline testing covered all 410 slots with the base files and Plus+1 installed. All 200 board slots produced audio. The factory Wait program needs a longer note than the short test uses. PANEL navigation was tested in simulation. The output has not been compared against a physical Plus+1 board.
 
 ## Credits and licensing
 

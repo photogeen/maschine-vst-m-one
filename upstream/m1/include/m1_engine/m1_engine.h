@@ -143,7 +143,8 @@ public:
     // After a change to the drum kits.
     void rebuildKits();
     // Another set of the four drum kits (4 x 210 bytes, a Library bank's own); the data must stay valid.
-    void setKits(const uint8_t* kits) { if (kits && kits != rom_.kits) { rom_.kits = kits; rebuildKits(); } }
+    void setExpansion(bool enabled) { expansion_=enabled; }
+    void setKits(const uint8_t* kits) { if (kits) { rom_.kits = kits; rebuildKits(); } }
     bool combiMode() const { return combiMode_; }
     const char* name() const { return name_; }
 
@@ -240,6 +241,7 @@ private:
     void  egSegment(Eg& e, int time, int target, int segIndex);
     uint16_t pitchStep(int32_t d) const;
 
+    bool expansion_=false;
     RomTables rom_{};
     EffectSection fx_;
     Timbre tim_[kTimbres];

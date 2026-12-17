@@ -58,6 +58,7 @@ extern "C" {
 
     fn mo_name(program: i32) -> *const c_char;
     fn mo_label(program: i32, id: i32, kind: i32, value: i32, buf: *mut c_char);
+    fn mo_plus() -> i32;
     fn mo_banks() -> i32;
     fn mo_start(bank: i32) -> i32;
     fn mo_bank_name(bank: i32) -> *const c_char;
@@ -124,6 +125,14 @@ unsafe fn read_state(stream: *mut IBStream) -> Option<[f64; N]> {
         || bytes != (N * 8) as i32
     {
         return None;
+    }
+    // 0.1.0 stored a normalized bank. New states store a negative one-based
+    // index, keeping the stream size and the old slots stable when Plus+1 loads.
+    if v[0] <= -1.0 {
+        if v[0].fract()!=0.0 || -v[0]>mo_banks() as f64 {return None;}
+        v[0]=(-v[0]-1.)/(mo_banks()-1) as f64;
+    } else if mo_plus()!=0 && (0.0..=1.0).contains(&v[0]) {
+        v[0]*=(mo_banks()-3) as f64/(mo_banks()-1) as f64;
     }
     v.iter().all(|x| (0.0..=1.0).contains(x)).then_some(v)
 }
@@ -224,6 +233,7 @@ impl IComponentTrait for Processor {
             return kResultFalse;
         };
         let mut v = self.values.each_ref().map(|a| a.load(Ordering::Relaxed));
+        v[0]=(-(bank_index(f64::from_bits(v[0])) as f64)-1.).to_bits();
         s.write(v.as_mut_ptr().cast(), (N * 8) as i32, ptr::null_mut())
     }
 }

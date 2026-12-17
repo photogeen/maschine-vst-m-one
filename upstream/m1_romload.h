@@ -10,12 +10,12 @@
 namespace m1load {
 
 struct Rom {
-    int16_t* pcm;                    // 2 M words (4 MiB), separate allocation
+    int16_t* pcm;                    // 2 M words, 4 M with Plus+1, separate allocation
     uint32_t pcmWords;
-    m1::Multisound ms[100];
-    m1::Split splits[640];
+    m1::Multisound ms[146];
+    m1::Split splits[807];
     int nSplits;
-    m1::DrumSound drums[45];         // index 0 unused, 1..nDrums
+    m1::DrumSound drums[90];         // index 0 unused, 1..nDrums
     int nDrums;
     uint8_t kernel[32768];
     uint16_t vdf1k[4096], vdf2k[4096];

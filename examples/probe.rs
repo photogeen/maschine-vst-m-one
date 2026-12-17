@@ -262,12 +262,29 @@ fn main() {
         let initial = stream([0.; 40]);
         assert_eq!(comp.getState(initial.as_ptr()), 0);
         let saved = stream([0.; 40]);
-        let edited = stream([0.34; 40]);
+        let expanded = text(0, 1.).contains("Plus+1 C");
+        let old_count = if expanded { total - 2 } else { total };
+        for bank in 0..old_count {
+            let mut old = [0.; 40];
+            old[0] = bank as f64 / (old_count - 1) as f64;
+            old[1] = 1.;
+            let state = stream(old);
+            assert_eq!(comp.setState(state.as_ptr()), 0);
+            assert_eq!(comp.getState(saved.as_ptr()), 0);
+            for restored in [&state, &saved] {
+                assert_eq!(ctrl.setComponentState(restored.as_ptr()), 0);
+                assert!((ctrl.getParamNormalized(0) - bank as f64 / (total - 1) as f64).abs() < 1e-10);
+                assert_eq!(ctrl.getParamNormalized(1), 1.);
+            }
+        }
+        let mut legacy = [0.34; 40];
+        legacy[0] = 0.;
+        let edited = stream(legacy);
         assert_eq!(comp.setState(edited.as_ptr()), 0);
         assert_eq!(comp.getState(saved.as_ptr()), 0);
         assert_eq!(ctrl.setComponentState(saved.as_ptr()), 0);
         for id in 0..40 {
-            assert_eq!(ctrl.getParamNormalized(id), 0.34);
+            assert_eq!(ctrl.getParamNormalized(id), legacy[id as usize]);
         }
         assert_eq!(comp.setState(initial.as_ptr()), 0);
         assert_eq!(ctrl.setComponentState(initial.as_ptr()), 0);
