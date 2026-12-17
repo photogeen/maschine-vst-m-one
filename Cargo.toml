@@ -1,0 +1,11 @@
+[package]
+name = "mone"
+version = "0.1.0"
+edition = "2021"
+license-file = "LICENSE"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+vst3 = "=0.3.0"
