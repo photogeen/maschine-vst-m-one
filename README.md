@@ -4,11 +4,9 @@ A CreativeCave port of [Fullban’s M-One for MPC](https://github.com/fullbann/m
 
 ![M-ONE on Maschine+](screens/preview-1.png)
 
-**PANEL update 0.1.2** · The olive LCD sits above the controls. Use the paired arrow keys as a visual guide while browsing, and follow the red indicators and ribbed faders when editing. Update both the artwork and shared PANEL using the Chrome installer with PANEL enabled or the new ZIP and Setup.html. The audio binary is unchanged.
+**Preview 0.1.1 · NativeOS 2.4 · Maschine 3.7.3 · Linux x86-64**
 
-**Preview 0.1.2 · NativeOS 2.4 · Maschine 3.7.3 · Linux x86-64**
-
-[Download the SD ZIP](https://github.com/photogeen/maschine-vst-m-one/releases/download/v0.1.2/M-ONE-0.1.2-MaschinePlus.zip) · [CreativeCave gallery](https://photogeen.github.io/creativecave-plugins/)
+[Download the SD ZIP](https://github.com/photogeen/maschine-vst-m-one/releases/download/v0.1.1/M-ONE-0.1.1-MaschinePlus.zip) · [CreativeCave gallery](https://photogeen.github.io/creativecave-plugins/)
 
 Browse 100 programs and 100 combinations from your M1 ALL DATA dump, plus ten Fullban presets. The optional [Plus+1 board](#optional-plus1-board) adds another 200 sounds.
 
